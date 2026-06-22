@@ -1471,3 +1471,39 @@ input:checked + .slider:before {
     opacity: 0;
   }
 }
+
+/* Language Toggle and Extra Layout Adaptations */
+.lang-toggle-container {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.btn-lang {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  min-height: auto;
+  backdrop-filter: blur(8px);
+  background: rgba(13, 27, 42, 0.5);
+}
+
+.btn-lang:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--blue-glow);
+}
+
+.game-box-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.game-box-actions .btn {
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  flex: 1 1 calc(50% - 8px);
+  min-width: 80px;
+}

@@ -44,8 +44,242 @@ class QuienQuiereSerErudito {
     this.audios.pregunta.loop = true;
     this.audios.final.loop = true;
     
-    // Tutorial slides configuration
-    this.tutorialSlides = [
+    this.currentLang = 'es';
+    this.translations = {
+      es: {
+        langToggle: "🌐 ES",
+        menuCreate: "Crear juego",
+        menuSaved: "Juegos guardados",
+        menuTrash: "Papelera",
+        creatorTitleCreate: "Crear juego",
+        creatorTitleEdit: "Editar juego",
+        creatorAddQ: "+ Nueva pregunta",
+        labelGameTitle: "Título del Juego",
+        placeholderGameTitle: "Ej. Historia Universal, Ciencias, Cultura General...",
+        headingCreatorQuestions: "Preguntas y Respuestas",
+        btnCreatorCancel: "Cancelar",
+        btnCreatorNextStep: "Configurar Comodines →",
+        wildcardsTitle: "Configurar Comodines",
+        wildcardsStep: "Paso 2 de 2",
+        wildcardsDesc: "Define cuántas veces podrá usar cada comodín cada jugador durante la partida. La cantidad de usos será idéntica para todos los participantes.",
+        wildcardsScoreNote: "<strong>Nota de puntuación:</strong> Responder correctamente sin comodines otorga <strong>100 pts</strong>. Usar comodines reduce el puntaje máximo: Llamada (<strong>85 pts</strong>), 50/50 (<strong>75 pts</strong>), Tiempo Extra (<strong>60 pts</strong>). Si se usan múltiples comodines en el mismo turno, se otorgará el menor puntaje correspondiente.",
+        labelWc5050Name: "Comodín 50/50",
+        labelWc5050Desc: "Elimina dos opciones incorrectas de la pregunta actual, dejando la correcta y una incorrecta.",
+        labelWcLlamadaName: "Comodín de Llamada",
+        labelWcLlamadaDesc: "Inicia una cuenta regresiva de 1 minuto para poder preguntar al público o a un tercero.",
+        labelWcTiempoExtraName: "Comodín Tiempo Extra",
+        labelWcTiempoExtraDesc: "Suma 30 segundos al contador en curso de la pregunta actual.",
+        btnWildcardBack: "← Atrás",
+        btnSaveGame: "Guardar Juego",
+        savedGamesTitle: "Juegos Guardados",
+        btnSavedBack: "Regresar al Menú",
+        btnLoadLevel: "Cargar niveles",
+        lobbyTitle: "Configurar Partida",
+        labelLobbyTime: "Tiempo de duración por pregunta (segundos)",
+        labelLobbyPlayers: "Cantidad de Jugadores",
+        labelLobbyPlayerNames: "Nombres de los Jugadores",
+        playerLabel: "Jugador",
+        labelLobbyTutorial: "Tutorial de juego",
+        btnLobbyCancel: "Cancelar",
+        btnStartGame: "¡Comenzar!",
+        tutorialTitle: "Tutorial de Juego",
+        btnTutorialPrev: "← Anterior",
+        btnTutorialNext: "Siguiente →",
+        btnTutorialPlay: "Jugar",
+        countdownTitle: "La partida comenzará en...",
+        callOverlayTitle: "Llamada en Progreso",
+        callOverlaySubtitle: "Pregunta al público o a un amigo",
+        btnCallEnd: "Terminar Llamada",
+        intermissionLeaderboardHeading: "Tabla de Puntuaciones",
+        gameoverTitle: "Resultados Finales",
+        gameoverSubtitle: "PODIO DE ERUDITOS",
+        gameoverStandingsHeading: "Tabla Completa de Posiciones",
+        btnGameoverRestart: "Jugar de Nuevo",
+        btnGameoverMenu: "Menú Principal",
+        trashTitle: "Papelera de Reciclaje",
+        btnEmptyTrash: "Vaciar Papelera",
+        btnTrashBack: "Regresar al Menú",
+        
+        noSavedGames: "No tienes juegos guardados en este momento.",
+        createFirstGame: "¡Crea tu primer juego!",
+        questionsCount: "Preguntas",
+        wildcardsLabel: "Comodines",
+        playBtn: "Jugar",
+        editBtn: "Editar",
+        downloadBtn: "Descargar",
+        deleteBtn: "Eliminar",
+        trashEmpty: "La papelera de reciclaje está vacía.",
+        visualizeBtn: "Visualizar",
+        restoreBtn: "Restaurar",
+        activeTurn: "(Turno activo)",
+        nextQuestion: "Siguiente Pregunta",
+        viewFinalResults: "Ver Resultados Finales",
+        correctAnswerBanner: "¡Respuesta Correcta!",
+        incorrectAnswerBanner: "¡Respuesta Incorrecta!",
+        timeoutBanner: "¡Se acabó el tiempo!",
+        correctRevealText: "La respuesta correcta era: <strong>{correct}</strong>",
+        correctSummaryText: "El erudito <strong>{name}</strong> respondió correctamente y gana <strong>{points}</strong> puntos.",
+        incorrectSummaryText: "El erudito <strong>{name}</strong> ha fallado. No suma puntos.",
+        timeoutSummaryText: "El tiempo de <strong>{name}</strong> expiró. No suma puntos en esta ronda.",
+        gameSuffix: "juego",
+        gamesSuffix: "juegos",
+        podium1st: "Gran Erudito",
+        podium2nd: "Subcampeón",
+        podium3rd: "Tercer Lugar",
+        
+        alertTitleRequired: "Por favor, escribe un título para el juego.",
+        alertIncompleteQuestions: "Por favor, completa todos los campos de las preguntas antes de continuar. Las incompletas han sido resaltadas en rojo.",
+        alertLobbyNamesRequired: "Por favor, ingresa los nombres de todos los jugadores.",
+        confirmBackToMenuTitle: "¿Regresar al Menú Principal?",
+        confirmBackToMenuBody: "<p style='font-size:1.1rem; text-align:center; line-height:1.5;'>Si sales al menú principal, perderás la partida actual y todo tu progreso.</p>",
+        btnExitMenu: "Salir al Menú",
+        btnContinuePlaying: "Continuar Jugando",
+        endCallTitle: "Fin de la llamada",
+        endCallBody: "<p style='font-size:1.15rem; text-align:center; line-height:1.5;'>El tiempo del comodín de llamada ha finalizado.</p>",
+        btnContinuePlayingWc: "Continuar jugando",
+        deleteGamePermTitle: "¿Eliminar juego permanentemente?",
+        deleteGamePermBody: "Estás a punto de borrar el juego <strong>\"{title}\"</strong> de forma permanente.<br>Esta acción no se puede deshacer.",
+        emptyTrashTitle: "¿Vaciar papelera de reciclaje?",
+        emptyTrashBody: "Se eliminarán de forma permanente todos los juegos en la papelera.<br>Esta acción no se puede deshacer.",
+        visualizingTitle: "Visualizando: {title}",
+        muteTitle: "Silenciar/Activar sonido",
+        exitTitle: "Regresar al Menú Principal",
+        spinnerUses: "Usos",
+        questionLabel: "Pregunta",
+        correctAnswerLabel: "Respuesta Correcta",
+        incorrectAnswerLabel1: "Respuesta Incorrecta 1",
+        incorrectAnswerLabel2: "Respuesta Incorrecta 2",
+        incorrectAnswerLabel3: "Respuesta Incorrecta 3",
+        qNumLabel: "Pregunta {num}",
+        deleteBtnCreator: "🗑 Eliminar",
+        writeQuestionPlaceholder: "Escribe la pregunta...",
+        writeCorrectPlaceholder: "Escribe la respuesta correcta...",
+        writeIncorrectPlaceholder1: "Opción incorrecta 1...",
+        writeIncorrectPlaceholder2: "Opción incorrecta 2...",
+        writeIncorrectPlaceholder3: "Opción incorrecta 3...",
+        stepIndicator: "Paso {current} de {total}",
+        questionIndicator: "Pregunta {current} de {total}",
+        pointsLabelWord: "Puntos"
+      },
+      en: {
+        langToggle: "🌐 EN",
+        menuCreate: "Create game",
+        menuSaved: "Saved games",
+        menuTrash: "Recycle Bin",
+        creatorTitleCreate: "Create game",
+        creatorTitleEdit: "Edit game",
+        creatorAddQ: "+ New question",
+        labelGameTitle: "Game Title",
+        placeholderGameTitle: "e.g. World History, Science, General Knowledge...",
+        headingCreatorQuestions: "Questions and Answers",
+        btnCreatorCancel: "Cancel",
+        btnCreatorNextStep: "Configure Wildcards →",
+        wildcardsTitle: "Configure Wildcards",
+        wildcardsStep: "Step 2 of 2",
+        wildcardsDesc: "Define how many times each player can use each wildcard during the match. The number of uses will be identical for all participants.",
+        wildcardsScoreNote: "<strong>Scoring note:</strong> Responding correctly without wildcards awards <strong>100 pts</strong>. Using wildcards reduces the maximum score: Call (<strong>85 pts</strong>), 50/50 (<strong>75 pts</strong>), Extra Time (<strong>60 pts</strong>). If multiple wildcards are used in the same turn, the lowest score will be awarded.",
+        labelWc5050Name: "50/50 Wildcard",
+        labelWc5050Desc: "Eliminates two incorrect options from the current question, leaving the correct one and one incorrect.",
+        labelWcLlamadaName: "Call Wildcard",
+        labelWcLlamadaDesc: "Starts a 1-minute countdown to ask the audience or a third party.",
+        labelWcTiempoExtraName: "Extra Time Wildcard",
+        labelWcTiempoExtraDesc: "Adds 30 seconds to the running countdown of the current question.",
+        btnWildcardBack: "← Back",
+        btnSaveGame: "Save Game",
+        savedGamesTitle: "Saved Games",
+        btnSavedBack: "Back to Menu",
+        btnLoadLevel: "Load levels",
+        lobbyTitle: "Configure Game",
+        labelLobbyTime: "Time limit per question (seconds)",
+        labelLobbyPlayers: "Number of Players",
+        labelLobbyPlayerNames: "Players' Names",
+        playerLabel: "Player",
+        labelLobbyTutorial: "Game Tutorial",
+        btnLobbyCancel: "Cancel",
+        btnStartGame: "Start!",
+        tutorialTitle: "Game Tutorial",
+        btnTutorialPrev: "← Previous",
+        btnTutorialNext: "Next →",
+        btnTutorialPlay: "Play",
+        countdownTitle: "The match will begin in...",
+        callOverlayTitle: "Call in Progress",
+        callOverlaySubtitle: "Ask the audience or a friend",
+        btnCallEnd: "End Call",
+        intermissionLeaderboardHeading: "Leaderboard",
+        gameoverTitle: "Final Results",
+        gameoverSubtitle: "PODIUM OF SCHOLARS",
+        gameoverStandingsHeading: "Complete Standings",
+        btnGameoverRestart: "Play Again",
+        btnGameoverMenu: "Main Menu",
+        trashTitle: "Recycle Bin",
+        btnEmptyTrash: "Empty Bin",
+        btnTrashBack: "Back to Menu",
+        
+        noSavedGames: "You don't have any saved games at the moment.",
+        createFirstGame: "Create your first game!",
+        questionsCount: "Questions",
+        wildcardsLabel: "Wildcards",
+        playBtn: "Play",
+        editBtn: "Edit",
+        downloadBtn: "Download",
+        deleteBtn: "Delete",
+        trashEmpty: "The recycle bin is empty.",
+        visualizeBtn: "View",
+        restoreBtn: "Restore",
+        activeTurn: "(Active turn)",
+        nextQuestion: "Next Question",
+        viewFinalResults: "View Final Results",
+        correctAnswerBanner: "Correct Answer!",
+        incorrectAnswerBanner: "Incorrect Answer!",
+        timeoutBanner: "Time is up!",
+        correctRevealText: "The correct answer was: <strong>{correct}</strong>",
+        correctSummaryText: "The scholar <strong>{name}</strong> answered correctly and wins <strong>{points}</strong> points.",
+        incorrectSummaryText: "The scholar <strong>{name}</strong> has failed. No points awarded.",
+        timeoutSummaryText: "The time of <strong>{name}</strong> expired. No points awarded in this round.",
+        gameSuffix: "game",
+        gamesSuffix: "games",
+        podium1st: "Grand Scholar",
+        podium2nd: "Runner-up",
+        podium3rd: "Third Place",
+        
+        alertTitleRequired: "Please enter a title for the game.",
+        alertIncompleteQuestions: "Please complete all fields for all questions before continuing. Incomplete questions are highlighted in red.",
+        alertLobbyNamesRequired: "Please enter the names of all players.",
+        confirmBackToMenuTitle: "Return to Main Menu?",
+        confirmBackToMenuBody: "<p style='font-size:1.1rem; text-align:center; line-height:1.5;'>If you exit to the main menu, you will lose the current game and all progress.</p>",
+        btnExitMenu: "Exit to Menu",
+        btnContinuePlaying: "Continue Playing",
+        endCallTitle: "End of Call",
+        endCallBody: "<p style='font-size:1.15rem; text-align:center; line-height:1.5;'>The call wildcard time limit has expired.</p>",
+        btnContinuePlayingWc: "Continue playing",
+        deleteGamePermTitle: "Delete game permanently?",
+        deleteGamePermBody: "You are about to delete the game <strong>\"{title}\"</strong> permanently.<br>This action cannot be undone.",
+        emptyTrashTitle: "Empty recycle bin?",
+        emptyTrashBody: "All games in the recycle bin will be permanently deleted.<br>This action cannot be undone.",
+        visualizingTitle: "Viewing: {title}",
+        muteTitle: "Mute/Unmute sound",
+        exitTitle: "Return to Main Menu",
+        spinnerUses: "Uses",
+        questionLabel: "Question",
+        correctAnswerLabel: "Correct Answer",
+        incorrectAnswerLabel1: "Incorrect Option 1",
+        incorrectAnswerLabel2: "Incorrect Option 2",
+        incorrectAnswerLabel3: "Incorrect Option 3",
+        qNumLabel: "Question {num}",
+        deleteBtnCreator: "🗑 Delete",
+        writeQuestionPlaceholder: "Type the question...",
+        writeCorrectPlaceholder: "Type the correct answer...",
+        writeIncorrectPlaceholder1: "Incorrect option 1...",
+        writeIncorrectPlaceholder2: "Incorrect option 2...",
+        writeIncorrectPlaceholder3: "Incorrect option 3...",
+        stepIndicator: "Step {current} of {total}",
+        questionIndicator: "Question {current} of {total}",
+        pointsLabelWord: "Points"
+      }
+    };
+    
+    // Tutorial slides configuration (Spanish and English)
+    this.tutorialSlidesES = [
       {
         image: 'Tutorial/Imagen 1.png',
         text: 'Cuando empiece el juego, aparecerá un cuadro con la pregunta, y también las 4 opciones de respuestas que podrás escoger'
@@ -63,6 +297,25 @@ class QuienQuiereSerErudito {
         text: 'Para la puntuación, funcionara de la siguiente manera: \n1.\tSi respondes correctamente sin usar comodines obtendrás 100 puntos\n2.\tSi responder correctamente, pero usando comodines la puntuación será la siguiente:\na.\t50/50: 75 puntos\nb.\tLlamada: 85 Puntos\nc.\tTiempo extra: 60 Puntos\n3.\tSi se usa más de un comodín, la puntuación será la del comodín con menos puntos\n4.\tSi se responde incorrectamente no tendrá puntos'
       }
     ];
+    this.tutorialSlidesEN = [
+      {
+        image: 'Tutorial/Imagen 1.png',
+        text: 'When the game starts, a box with the question will appear, along with the 4 answer choices you can pick from.'
+      },
+      {
+        image: 'Tutorial/Imagen 2.png',
+        text: 'The following information will also appear at the top:\n1.\tThe current question, the player whose turn it is, and the scores.\n2.\tThe timer displaying the remaining time to answer.\n3.\tThe wildcards and the remaining uses for each player.'
+      },
+      {
+        image: 'Tutorial/Imagen 3.png',
+        text: 'Regarding the wildcards, we have 3:\n1.\t50/50: eliminates 2 incorrect options to make answering easier.\n2.\tCall: gives you 1 minute to ask someone for help with the question.\n3.\tExtra Time: adds 30 seconds to the current countdown to give you more time.'
+      },
+      {
+        image: 'Tutorial/Imagen 4.png',
+        text: 'Scoring works as follows:\n1.\tAnswering correctly without using any wildcards awards 100 points.\n2.\tAnswering correctly while using wildcards awards the following points:\na.\t50/50: 75 points.\nb.\tCall: 85 points.\nc.\tExtra Time: 60 points.\n3.\tIf multiple wildcards are used in the same turn, the score of the wildcard with the lowest points is awarded.\n4.\tAnswering incorrectly awards 0 points.'
+      }
+    ];
+    this.tutorialSlides = [];
     this.currentTutorialIndex = 0;
     
     this.init();
@@ -116,15 +369,16 @@ class QuienQuiereSerErudito {
     this.stopGameplayTimer();
     this.pauseAudio('pregunta');
 
+    const t = this.translations[this.currentLang];
     this.showConfirmModal(
-      '¿Regresar al Menú Principal?',
-      '<p style="font-size:1.1rem; text-align:center; line-height:1.5;">Si sales al menú principal, perderás la partida actual y todo tu progreso.</p>',
+      t.confirmBackToMenuTitle,
+      t.confirmBackToMenuBody,
       () => {
         this.showMenu();
       },
       false,
-      'Salir al Menú',
-      'Continuar Jugando',
+      t.btnExitMenu,
+      t.btnContinuePlaying,
       false,
       () => {
         // Resume gameplay if they cancel
@@ -139,14 +393,336 @@ class QuienQuiereSerErudito {
   init() {
     this.loadFromStorage();
     
+    try {
+      const storedLang = localStorage.getItem('erudito_lang');
+      if (storedLang === 'es' || storedLang === 'en') {
+        this.currentLang = storedLang;
+      } else {
+        this.currentLang = 'es';
+      }
+    } catch (e) {
+      this.currentLang = 'es';
+    }
+    
     // Seed database if empty so the user can play right away
     if (this.games.length === 0) {
       this.seedDefaultGame();
     }
     
-    // Initial view rendering
+    // Initial view rendering and language application
+    this.applyLanguage();
+  }
+
+  toggleLanguage() {
+    this.currentLang = (this.currentLang === 'es') ? 'en' : 'es';
+    try {
+      localStorage.setItem('erudito_lang', this.currentLang);
+    } catch (e) {
+      console.error("Error writing language to localStorage:", e);
+    }
+    this.applyLanguage();
+  }
+
+  applyLanguage() {
+    const t = this.translations[this.currentLang];
+    
+    // Update logo alt text
+    const logo = document.getElementById('img-logo');
+    if (logo) {
+      logo.alt = this.currentLang === 'es' ? 'Logo ¿Quién quiere ser erudito?' : 'Logo Who wants to be a scholar?';
+    }
+
+    // Toggle button label
+    const btnToggle = document.getElementById('btn-lang-toggle');
+    if (btnToggle) btnToggle.textContent = t.langToggle;
+
+    // Main menu buttons
+    const btnMenuCrear = document.getElementById('btn-menu-crear');
+    if (btnMenuCrear) btnMenuCrear.textContent = t.menuCreate;
+    const btnMenuSaved = document.getElementById('btn-menu-guardados');
+    if (btnMenuSaved) btnMenuSaved.textContent = t.menuSaved;
+    const btnMenuTrash = document.getElementById('btn-menu-papelera');
+    if (btnMenuTrash) btnMenuTrash.textContent = t.menuTrash;
+
+    // Creator static texts
+    const labelGameTitle = document.getElementById('label-game-title');
+    if (labelGameTitle) labelGameTitle.textContent = t.labelGameTitle;
+    const inputGameTitle = document.getElementById('input-game-title');
+    if (inputGameTitle) inputGameTitle.placeholder = t.placeholderGameTitle;
+    const headingCreatorQuestions = document.getElementById('heading-creator-questions');
+    if (headingCreatorQuestions) headingCreatorQuestions.textContent = t.headingCreatorQuestions;
+    const btnCreatorCancel = document.getElementById('btn-creator-cancel');
+    if (btnCreatorCancel) btnCreatorCancel.textContent = t.btnCreatorCancel;
+    const btnCreatorNextStep = document.getElementById('btn-creator-next-step');
+    if (btnCreatorNextStep) btnCreatorNextStep.innerHTML = t.btnCreatorNextStep;
+    const btnCreatorAddQ = document.getElementById('btn-creator-add-q');
+    if (btnCreatorAddQ) btnCreatorAddQ.textContent = t.creatorAddQ;
+
+    // Wildcards config page
+    const wildcardsTitle = document.getElementById('wildcards-title');
+    if (wildcardsTitle) wildcardsTitle.textContent = t.wildcardsTitle;
+    const wildcardsStep = document.getElementById('wildcards-step');
+    if (wildcardsStep) wildcardsStep.textContent = t.wildcardsStep;
+    const wildcardsDesc = document.getElementById('wildcards-desc');
+    if (wildcardsDesc) wildcardsDesc.textContent = t.wildcardsDesc;
+    const wildcardsScoreNote = document.getElementById('wildcards-score-note');
+    if (wildcardsScoreNote) wildcardsScoreNote.innerHTML = t.wildcardsScoreNote;
+    const labelWc5050Name = document.getElementById('label-wc-5050-name');
+    if (labelWc5050Name) labelWc5050Name.textContent = t.labelWc5050Name;
+    const labelWc5050Desc = document.getElementById('label-wc-5050-desc');
+    if (labelWc5050Desc) labelWc5050Desc.textContent = t.labelWc5050Desc;
+    const labelWcLlamadaName = document.getElementById('label-wc-llamada-name');
+    if (labelWcLlamadaName) labelWcLlamadaName.textContent = t.labelWcLlamadaName;
+    const labelWcLlamadaDesc = document.getElementById('label-wc-llamada-desc');
+    if (labelWcLlamadaDesc) labelWcLlamadaDesc.textContent = t.labelWcLlamadaDesc;
+    const labelWcTiempoExtraName = document.getElementById('label-wc-tiempo-extra-name');
+    if (labelWcTiempoExtraName) labelWcTiempoExtraName.textContent = t.labelWcTiempoExtraName;
+    const labelWcTiempoExtraDesc = document.getElementById('label-wc-tiempo-extra-desc');
+    if (labelWcTiempoExtraDesc) labelWcTiempoExtraDesc.textContent = t.labelWcTiempoExtraDesc;
+    const btnWildcardBack = document.getElementById('btn-wildcard-back');
+    if (btnWildcardBack) btnWildcardBack.innerHTML = t.btnWildcardBack;
+    const btnSaveGame = document.getElementById('btn-save-game');
+    if (btnSaveGame) btnSaveGame.textContent = t.btnSaveGame;
+
+    // Saved Games Page
+    const savedGamesTitle = document.getElementById('saved-games-title');
+    if (savedGamesTitle) savedGamesTitle.textContent = t.savedGamesTitle;
+    const btnSavedBack = document.getElementById('btn-saved-back');
+    if (btnSavedBack) btnSavedBack.textContent = t.btnSavedBack;
+    const btnLoadLevel = document.getElementById('btn-load-level');
+    if (btnLoadLevel) btnLoadLevel.textContent = t.btnLoadLevel;
+
+    // Lobby Config Page
+    const lobbyTitle = document.getElementById('lobby-title');
+    if (lobbyTitle) lobbyTitle.textContent = t.lobbyTitle;
+    const labelLobbyTime = document.getElementById('label-lobby-time');
+    if (labelLobbyTime) labelLobbyTime.textContent = t.labelLobbyTime;
+    const labelLobbyPlayers = document.getElementById('label-lobby-players');
+    if (labelLobbyPlayers) labelLobbyPlayers.textContent = t.labelLobbyPlayers;
+    const labelLobbyPlayerNames = document.getElementById('label-lobby-player-names');
+    if (labelLobbyPlayerNames) labelLobbyPlayerNames.textContent = t.labelLobbyPlayerNames;
+    const labelLobbyTutorial = document.getElementById('label-lobby-tutorial');
+    if (labelLobbyTutorial) labelLobbyTutorial.textContent = t.labelLobbyTutorial;
+    const btnLobbyCancel = document.getElementById('btn-lobby-cancel');
+    if (btnLobbyCancel) btnLobbyCancel.textContent = t.btnLobbyCancel;
+    const btnStartGame = document.getElementById('btn-start-game');
+    if (btnStartGame) btnStartGame.textContent = t.btnStartGame;
+
+    // Tutorial Page
+    const tutorialTitle = document.getElementById('tutorial-title');
+    if (tutorialTitle) tutorialTitle.textContent = t.tutorialTitle;
+    const btnTutorialPrev = document.getElementById('btn-tutorial-prev');
+    if (btnTutorialPrev) btnTutorialPrev.innerHTML = t.btnTutorialPrev;
+    const btnTutorialNext = document.getElementById('btn-tutorial-next');
+    if (btnTutorialNext) btnTutorialNext.innerHTML = t.btnTutorialNext;
+    const btnTutorialPlay = document.getElementById('btn-tutorial-play');
+    if (btnTutorialPlay) btnTutorialPlay.textContent = t.btnTutorialPlay;
+
+    // Countdown Page
+    const countdownTitle = document.getElementById('countdown-title');
+    if (countdownTitle) countdownTitle.textContent = t.countdownTitle;
+
+    // Call Wildcard Page
+    const callOverlayTitle = document.getElementById('call-overlay-title');
+    if (callOverlayTitle) callOverlayTitle.textContent = t.callOverlayTitle;
+    const callOverlaySubtitle = document.getElementById('call-overlay-subtitle');
+    if (callOverlaySubtitle) callOverlaySubtitle.textContent = t.callOverlaySubtitle;
+    const btnCallEnd = document.getElementById('btn-call-end');
+    if (btnCallEnd) btnCallEnd.textContent = t.btnCallEnd;
+
+    // Intermission Page
+    const intermissionLeaderboardHeading = document.getElementById('intermission-leaderboard-heading');
+    if (intermissionLeaderboardHeading) intermissionLeaderboardHeading.textContent = t.intermissionLeaderboardHeading;
+
+    // Game Over Page
+    const gameoverTitle = document.getElementById('gameover-title');
+    if (gameoverTitle) gameoverTitle.textContent = t.gameoverTitle;
+    const gameoverSubtitle = document.getElementById('gameover-subtitle');
+    if (gameoverSubtitle) gameoverSubtitle.textContent = t.gameoverSubtitle;
+    const gameoverStandingsHeading = document.getElementById('gameover-standings-heading');
+    if (gameoverStandingsHeading) gameoverStandingsHeading.textContent = t.gameoverStandingsHeading;
+    const btnGameoverRestart = document.getElementById('btn-gameover-restart');
+    if (btnGameoverRestart) btnGameoverRestart.textContent = t.btnGameoverRestart;
+    const btnGameoverMenu = document.getElementById('btn-gameover-menu');
+    if (btnGameoverMenu) btnGameoverMenu.textContent = t.btnGameoverMenu;
+
+    // Trash Page
+    const trashTitle = document.getElementById('trash-title');
+    if (trashTitle) trashTitle.textContent = t.trashTitle;
+    const btnEmptyTrash = document.getElementById('btn-empty-trash');
+    if (btnEmptyTrash) btnEmptyTrash.textContent = t.btnEmptyTrash;
+    const btnTrashBack = document.getElementById('btn-trash-back');
+    if (btnTrashBack) btnTrashBack.textContent = t.btnTrashBack;
+
+    // Gameplay buttons
+    const btnMute = document.getElementById('btn-mute');
+    if (btnMute) btnMute.title = t.muteTitle;
+    const btnExit = document.querySelector('.gameplay-controls-top-right .btn-danger');
+    if (btnExit) btnExit.title = t.exitTitle;
+
+    // Gameplay HUD wildcards text labels
+    const btnUse5050Span = document.querySelector('#btn-use-5050 span:not(.hud-wildcard-uses)');
+    if (btnUse5050Span) btnUse5050Span.textContent = '50/50';
+    const btnUseLlamadaSpan = document.querySelector('#btn-use-llamada span:not(.hud-wildcard-uses)');
+    if (btnUseLlamadaSpan) btnUseLlamadaSpan.textContent = this.currentLang === 'es' ? 'Llamada' : 'Call';
+    const btnUseTiempoExtraSpan = document.querySelector('#btn-use-tiempo-extra span:not(.hud-wildcard-uses)');
+    if (btnUseTiempoExtraSpan) btnUseTiempoExtraSpan.textContent = this.currentLang === 'es' ? 'Tiempo Extra' : 'Extra Time';
+
+    // Podium Default Labels
+    const p1stName = document.getElementById('podium-name-1st');
+    if (p1stName) p1stName.textContent = t.podium1st;
+    const p2ndName = document.getElementById('podium-name-2nd');
+    if (p2ndName) p2ndName.textContent = t.podium2nd;
+    const p3rdName = document.getElementById('podium-name-3rd');
+    if (p3rdName) p3rdName.textContent = t.podium3rd;
+
+    // Setup active tutorial slides array pointer
+    this.tutorialSlides = (this.currentLang === 'es') ? this.tutorialSlidesES : this.tutorialSlidesEN;
+
+    // Re-render lists
     this.renderSavedGames();
     this.renderTrashBin();
+    
+    // Update creator cards labels if creator is currently active
+    const qCards = document.querySelectorAll('#creator-questions-list .question-card');
+    qCards.forEach(card => {
+      const idx = card.dataset.index;
+      card.querySelector('.question-card-title').innerHTML = `${t.questionLabel} <span class="q-num">${idx}</span>`;
+      card.querySelector('.btn-remove-q').innerHTML = t.deleteBtnCreator;
+      
+      const labels = card.querySelectorAll('.form-group label');
+      if (labels.length >= 5) {
+        labels[0].textContent = t.questionLabel;
+        labels[1].textContent = t.correctAnswerLabel;
+        labels[2].textContent = t.incorrectAnswerLabel1;
+        labels[3].textContent = t.incorrectAnswerLabel2;
+        labels[4].textContent = t.incorrectAnswerLabel3;
+      }
+      
+      const inputs = card.querySelectorAll('.form-control');
+      if (inputs.length >= 5) {
+        inputs[0].placeholder = t.writeQuestionPlaceholder;
+        inputs[1].placeholder = t.writeCorrectPlaceholder;
+        inputs[2].placeholder = t.writeIncorrectPlaceholder1;
+        inputs[3].placeholder = t.writeIncorrectPlaceholder2;
+        inputs[4].placeholder = t.writeIncorrectPlaceholder3;
+      }
+    });
+
+    // Update lobby dynamic text if configure game view is active
+    if (this.activeGame) {
+      const activeCount = parseInt(document.getElementById('lobby-players-value').textContent, 10);
+      this.renderLobbyPlayers(activeCount);
+    }
+  }
+
+  downloadGame(gameId) {
+    const game = this.games.find(g => g.id === gameId);
+    if (!game) return;
+    
+    const levelData = {
+      title: game.title,
+      questions: game.questions.map(q => ({
+        question: q.question,
+        correct: q.correct,
+        incorrect: q.incorrect
+      })),
+      limit5050: game.limit5050,
+      limitLlamada: game.limitLlamada,
+      limitTiempoExtra: game.limitTiempoExtra !== undefined ? game.limitTiempoExtra : 1
+    };
+    
+    const jsonString = JSON.stringify(levelData, null, 2);
+    const blob = new Blob([jsonString], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    
+    const a = document.createElement('a');
+    a.href = url;
+    
+    const filename = game.title.toLowerCase().replace(/[^a-z0-9]/gi, '_') + '.json';
+    a.download = filename;
+    
+    document.body.appendChild(a);
+    a.click();
+    
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 0);
+  }
+
+  triggerLoadLevel() {
+    document.getElementById('input-load-level-file').click();
+  }
+
+  handleLoadLevel(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    const t = this.translations[this.currentLang];
+    
+    reader.onload = (e) => {
+      try {
+        const json = JSON.parse(e.target.result);
+        
+        if (!json.title || typeof json.title !== 'string' || !json.title.trim()) {
+          throw new Error(this.currentLang === 'es' ? 'El nivel no tiene un título válido.' : 'The level does not have a valid title.');
+        }
+        if (!Array.isArray(json.questions) || json.questions.length === 0) {
+          throw new Error(this.currentLang === 'es' ? 'El nivel debe tener al menos una pregunta.' : 'The level must have at least one question.');
+        }
+        
+        json.questions.forEach((q, idx) => {
+          if (!q.question || typeof q.question !== 'string' || !q.question.trim()) {
+            throw new Error((this.currentLang === 'es' ? 'Pregunta inválida en la posición ' : 'Invalid question at position ') + (idx + 1));
+          }
+          if (!q.correct || typeof q.correct !== 'string' || !q.correct.trim()) {
+            throw new Error((this.currentLang === 'es' ? 'Respuesta correcta inválida en la pregunta ' : 'Invalid correct answer at question ') + (idx + 1));
+          }
+          if (!Array.isArray(q.incorrect) || q.incorrect.length !== 3) {
+            throw new Error((this.currentLang === 'es' ? 'La pregunta ' : 'Question ') + (idx + 1) + (this.currentLang === 'es' ? ' debe tener exactamente 3 respuestas incorrectas.' : ' must have exactly 3 incorrect answers.'));
+          }
+          q.incorrect.forEach((inc, incIdx) => {
+            if (!inc || typeof inc !== 'string' || !inc.trim()) {
+              throw new Error((this.currentLang === 'es' ? 'Respuesta incorrecta ' : 'Incorrect answer ') + (incIdx + 1) + (this.currentLang === 'es' ? ' inválida en la pregunta ' : ' invalid at question ') + (idx + 1));
+            }
+          });
+        });
+        
+        const limit5050 = parseInt(json.limit5050, 10);
+        const limitLlamada = parseInt(json.limitLlamada, 10);
+        const limitTiempoExtra = parseInt(json.limitTiempoExtra, 10);
+        
+        const newGame = {
+          id: 'game_' + Date.now(),
+          title: json.title.trim(),
+          questions: json.questions.map(q => ({
+            question: q.question.trim(),
+            correct: q.correct.trim(),
+            incorrect: q.incorrect.map(inc => inc.trim())
+          })),
+          limit5050: isNaN(limit5050) ? 1 : Math.max(0, Math.min(10, limit5050)),
+          limitLlamada: isNaN(limitLlamada) ? 1 : Math.max(0, Math.min(10, limitLlamada)),
+          limitTiempoExtra: isNaN(limitTiempoExtra) ? 1 : Math.max(0, Math.min(10, limitTiempoExtra)),
+          deleted: false,
+          createdAt: new Date().toISOString()
+        };
+        
+        this.games.push(newGame);
+        this.saveToStorage();
+        this.renderSavedGames();
+        
+        alert(this.currentLang === 'es' ? '¡Nivel cargado correctamente!' : 'Level loaded successfully!');
+      } catch (err) {
+        console.error("Error loading level:", err);
+        alert((this.currentLang === 'es' ? 'Error al cargar el archivo del nivel: ' : 'Error loading level file: ') + err.message);
+      } finally {
+        event.target.value = '';
+      }
+    };
+    
+    reader.readAsText(file);
   }
 
   // LocalStorage helper methods
@@ -250,7 +826,7 @@ class QuienQuiereSerErudito {
       // Edit mode
       this.currentEditingGameId = gameId;
       const game = this.games.find(g => g.id === gameId);
-      heading.textContent = 'Editar juego';
+      heading.textContent = this.translations[this.currentLang].creatorTitleEdit;
       titleInput.value = game.title;
       
       // Load questions
@@ -265,7 +841,7 @@ class QuienQuiereSerErudito {
     } else {
       // Create mode
       this.currentEditingGameId = null;
-      heading.textContent = 'Crear juego';
+      heading.textContent = this.translations[this.currentLang].creatorTitleCreate;
       titleInput.value = '';
       
       // Set defaults for spinners
@@ -283,36 +859,37 @@ class QuienQuiereSerErudito {
 
   addQuestionDOM(number, question = '', correct = '', incorrects = ['', '', '']) {
     const container = document.getElementById('creator-questions-list');
+    const t = this.translations[this.currentLang];
     
     const card = document.createElement('div');
     card.className = 'question-card';
     card.dataset.index = number;
     card.innerHTML = `
       <div class="question-card-header">
-        <span class="question-card-title">Pregunta <span class="q-num">${number}</span></span>
+        <span class="question-card-title">${t.questionLabel} <span class="q-num">${number}</span></span>
         <button class="btn-remove-q" onclick="app.creatorRemoveQuestion(this)">
-          &#128465; Eliminar
+          ${t.deleteBtnCreator}
         </button>
       </div>
       <div class="form-group">
-        <label>Pregunta</label>
-        <input type="text" class="form-control q-text" placeholder="Escribe la pregunta..." value="${this.escapeHtml(question)}" required>
+        <label>${t.questionLabel}</label>
+        <input type="text" class="form-control q-text" placeholder="${t.writeQuestionPlaceholder}" value="${this.escapeHtml(question)}" required>
       </div>
       <div class="form-group" style="margin-left: 15px;">
-        <label style="color: var(--accent-success);">Respuesta Correcta</label>
-        <input type="text" class="form-control q-correct" placeholder="Escribe la respuesta correcta..." value="${this.escapeHtml(correct)}" required>
+        <label style="color: var(--accent-success);">${t.correctAnswerLabel}</label>
+        <input type="text" class="form-control q-correct" placeholder="${t.writeCorrectPlaceholder}" value="${this.escapeHtml(correct)}" required>
       </div>
       <div class="form-group" style="margin-left: 15px;">
-        <label style="color: var(--text-muted);">Respuesta Incorrecta 1</label>
-        <input type="text" class="form-control q-inc-1" placeholder="Opción incorrecta 1..." value="${this.escapeHtml(incorrects[0])}" required>
+        <label style="color: var(--text-muted);">${t.incorrectAnswerLabel1}</label>
+        <input type="text" class="form-control q-inc-1" placeholder="${t.writeIncorrectPlaceholder1}" value="${this.escapeHtml(incorrects[0])}" required>
       </div>
       <div class="form-group" style="margin-left: 15px;">
-        <label style="color: var(--text-muted);">Respuesta Incorrecta 2</label>
-        <input type="text" class="form-control q-inc-2" placeholder="Opción incorrecta 2..." value="${this.escapeHtml(incorrects[1])}" required>
+        <label style="color: var(--text-muted);">${t.incorrectAnswerLabel2}</label>
+        <input type="text" class="form-control q-inc-2" placeholder="${t.writeIncorrectPlaceholder2}" value="${this.escapeHtml(incorrects[1])}" required>
       </div>
       <div class="form-group" style="margin-left: 15px;">
-        <label style="color: var(--text-muted);">Respuesta Incorrecta 3</label>
-        <input type="text" class="form-control q-inc-3" placeholder="Opción incorrecta 3..." value="${this.escapeHtml(incorrects[2])}" required>
+        <label style="color: var(--text-muted);">${t.incorrectAnswerLabel3}</label>
+        <input type="text" class="form-control q-inc-3" placeholder="${t.writeIncorrectPlaceholder3}" value="${this.escapeHtml(incorrects[2])}" required>
       </div>
     `;
     
@@ -357,8 +934,9 @@ class QuienQuiereSerErudito {
 
   creatorGoToWildcards() {
     const title = document.getElementById('input-game-title').value.trim();
+    const t = this.translations[this.currentLang];
     if (!title) {
-      alert('Por favor, escribe un título para el juego.');
+      alert(t.alertTitleRequired);
       document.getElementById('input-game-title').focus();
       return;
     }
@@ -388,7 +966,7 @@ class QuienQuiereSerErudito {
     });
 
     if (!isValid) {
-      alert('Por favor, completa todos los campos de las preguntas antes de continuar. Las incompletas han sido resaltadas en rojo.');
+      alert(t.alertIncompleteQuestions);
       return;
     }
 
@@ -466,13 +1044,16 @@ class QuienQuiereSerErudito {
     list.innerHTML = '';
     
     const activeGames = this.games.filter(g => !g.deleted);
-    counter.textContent = `${activeGames.length} ${activeGames.length === 1 ? 'juego' : 'juegos'}`;
+    const t = this.translations[this.currentLang];
+    
+    const suffix = activeGames.length === 1 ? t.gameSuffix : t.gamesSuffix;
+    counter.textContent = `${activeGames.length} ${suffix}`;
     
     if (activeGames.length === 0) {
       list.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
-          <p style="margin-bottom: 15px;">No tienes juegos guardados en este momento.</p>
-          <button class="btn btn-blue" onclick="app.showCreator()">¡Crea tu primer juego!</button>
+          <p style="margin-bottom: 15px;">${t.noSavedGames}</p>
+          <button class="btn btn-blue" onclick="app.showCreator()">${t.createFirstGame}</button>
         </div>
       `;
       return;
@@ -485,14 +1066,15 @@ class QuienQuiereSerErudito {
         <div>
           <h3 class="game-box-title">${this.escapeHtml(game.title)}</h3>
           <div class="game-box-meta">
-            <span>Preguntas: <strong>${game.questions.length}</strong></span>
-            <span>Comodines: <strong>50/50 (${game.limit5050}), Llamada (${game.limitLlamada}), Tiempo Extra (${game.limitTiempoExtra !== undefined ? game.limitTiempoExtra : 1})</strong></span>
+            <span>${t.questionsCount}: <strong>${game.questions.length}</strong></span>
+            <span>${t.wildcardsLabel}: <strong>50/50 (${game.limit5050}), ${this.currentLang === 'es' ? 'Llamada' : 'Call'} (${game.limitLlamada}), ${this.currentLang === 'es' ? 'Tiempo Extra' : 'Extra Time'} (${game.limitTiempoExtra !== undefined ? game.limitTiempoExtra : 1})</strong></span>
           </div>
         </div>
         <div class="game-box-actions">
-          <button class="btn btn-success" onclick="app.lobbyConfigureGame('${game.id}')">Jugar</button>
-          <button class="btn btn-blue" onclick="app.showCreator('${game.id}')">Editar</button>
-          <button class="btn btn-danger" onclick="app.moveGameToTrash('${game.id}')">Eliminar</button>
+          <button class="btn btn-success" onclick="app.lobbyConfigureGame('${game.id}')">${t.playBtn}</button>
+          <button class="btn btn-blue" onclick="app.showCreator('${game.id}')">${t.editBtn}</button>
+          <button class="btn btn-blue" onclick="app.downloadGame('${game.id}')">${t.downloadBtn}</button>
+          <button class="btn btn-danger" onclick="app.moveGameToTrash('${game.id}')">${t.deleteBtn}</button>
         </div>
       `;
       list.appendChild(card);
@@ -521,12 +1103,13 @@ class QuienQuiereSerErudito {
     
     const trashedGames = this.games.filter(g => g.deleted);
     const emptyBtn = document.getElementById('btn-empty-trash');
+    const t = this.translations[this.currentLang];
     
     if (trashedGames.length === 0) {
       emptyBtn.style.display = 'none';
       list.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
-          La papelera de reciclaje está vacía.
+          ${t.trashEmpty}
         </div>
       `;
       return;
@@ -541,13 +1124,13 @@ class QuienQuiereSerErudito {
         <div>
           <h3 class="game-box-title" style="color: var(--text-muted);">${this.escapeHtml(game.title)}</h3>
           <div class="game-box-meta">
-            <span>Preguntas: <strong>${game.questions.length}</strong></span>
+            <span>${t.questionsCount}: <strong>${game.questions.length}</strong></span>
           </div>
         </div>
         <div class="trash-actions">
-          <button class="btn" onclick="app.visualizeTrashedGame('${game.id}')">Visualizar</button>
-          <button class="btn btn-success" onclick="app.restoreGameFromTrash('${game.id}')">Restaurar</button>
-          <button class="btn btn-danger" onclick="app.confirmDeletePermanently('${game.id}')">Eliminar</button>
+          <button class="btn" onclick="app.visualizeTrashedGame('${game.id}')">${t.visualizeBtn}</button>
+          <button class="btn btn-success" onclick="app.restoreGameFromTrash('${game.id}')">${t.restoreBtn}</button>
+          <button class="btn btn-danger" onclick="app.confirmDeletePermanently('${game.id}')">${t.deleteBtn}</button>
         </div>
       `;
       list.appendChild(card);
@@ -567,10 +1150,11 @@ class QuienQuiereSerErudito {
   confirmDeletePermanently(gameId) {
     const game = this.games.find(g => g.id === gameId);
     if (!game) return;
+    const t = this.translations[this.currentLang];
     
     this.showConfirmModal(
-      '¿Eliminar juego permanentemente?',
-      `Estás a punto de borrar el juego <strong>"${this.escapeHtml(game.title)}"</strong> de forma permanente.<br>Esta acción no se puede deshacer.`,
+      t.deleteGamePermTitle,
+      t.deleteGamePermBody.replace('{title}', this.escapeHtml(game.title)),
       () => {
         this.games = this.games.filter(g => g.id !== gameId);
         this.saveToStorage();
@@ -580,9 +1164,10 @@ class QuienQuiereSerErudito {
   }
 
   confirmEmptyTrash() {
+    const t = this.translations[this.currentLang];
     this.showConfirmModal(
-      '¿Vaciar papelera de reciclaje?',
-      'Se eliminarán de forma permanente todos los juegos en la papelera.<br>Esta acción no se puede deshacer.',
+      t.emptyTrashTitle,
+      t.emptyTrashBody,
       () => {
         this.games = this.games.filter(g => !g.deleted);
         this.saveToStorage();
@@ -594,6 +1179,7 @@ class QuienQuiereSerErudito {
   visualizeTrashedGame(gameId) {
     const game = this.games.find(g => g.id === gameId);
     if (!game) return;
+    const t = this.translations[this.currentLang];
     
     let htmlContent = `<div class="view-only-list custom-scroll">`;
     game.questions.forEach((q, idx) => {
@@ -608,7 +1194,7 @@ class QuienQuiereSerErudito {
     htmlContent += `</div>`;
     
     this.showConfirmModal(
-      `Visualizando: ${this.escapeHtml(game.title)}`,
+      t.visualizingTitle.replace('{title}', this.escapeHtml(game.title)),
       htmlContent,
       null, // No confirm action, makes it an OK button basically
       true  // View mode
@@ -643,13 +1229,14 @@ class QuienQuiereSerErudito {
   renderLobbyPlayers(count) {
     const container = document.getElementById('lobby-players-names-list');
     container.innerHTML = '';
+    const labelWord = this.translations[this.currentLang].playerLabel;
     
     for (let i = 1; i <= count; i++) {
       const row = document.createElement('div');
       row.className = 'player-input-row';
       row.innerHTML = `
-        <span class="player-label">Jugador ${i}</span>
-        <input type="text" class="form-control player-lobby-name" placeholder="Nombre del Jugador ${i}" value="Jugador ${i}" required>
+        <span class="player-label">${labelWord} ${i}</span>
+        <input type="text" class="form-control player-lobby-name" placeholder="${labelWord} ${i}" value="${labelWord} ${i}" required>
       `;
       container.appendChild(row);
     }
@@ -664,6 +1251,7 @@ class QuienQuiereSerErudito {
     
     const nameInputs = document.querySelectorAll('#lobby-players-names-list .player-lobby-name');
     const players = [];
+    const t = this.translations[this.currentLang];
     
     let hasEmpty = false;
     nameInputs.forEach((input, index) => {
@@ -684,7 +1272,7 @@ class QuienQuiereSerErudito {
     });
     
     if (hasEmpty) {
-      alert('Por favor, ingresa los nombres de todos los jugadores.');
+      alert(t.alertLobbyNamesRequired);
       return;
     }
     
@@ -723,7 +1311,11 @@ class QuienQuiereSerErudito {
     const slide = this.tutorialSlides[this.currentTutorialIndex];
     document.getElementById('tutorial-image').src = slide.image;
     document.getElementById('tutorial-text').innerText = slide.text;
-    document.getElementById('tutorial-step-indicator').textContent = `Paso ${this.currentTutorialIndex + 1} de ${this.tutorialSlides.length}`;
+    
+    const indicatorText = this.translations[this.currentLang].stepIndicator
+      .replace('{current}', this.currentTutorialIndex + 1)
+      .replace('{total}', this.tutorialSlides.length);
+    document.getElementById('tutorial-step-indicator').textContent = indicatorText;
     
     const prevBtn = document.getElementById('btn-tutorial-prev');
     const nextBtn = document.getElementById('btn-tutorial-next');
@@ -798,10 +1390,11 @@ class QuienQuiereSerErudito {
     const player = session.players[pIndex];
     const q = this.activeGame.questions[qIndex];
     
+    const t = this.translations[this.currentLang];
     // 1. Update text fields in HUD
-    document.getElementById('gameplay-question-num').textContent = `Pregunta ${qIndex + 1} de ${this.activeGame.questions.length}`;
+    document.getElementById('gameplay-question-num').textContent = t.questionIndicator.replace('{current}', qIndex + 1).replace('{total}', this.activeGame.questions.length);
     document.getElementById('gameplay-player-name').textContent = player.name;
-    document.getElementById('gameplay-player-score').textContent = `Puntos: ${player.score}`;
+    document.getElementById('gameplay-player-score').textContent = `${t.pointsLabelWord}: ${player.score}`;
     
     // 2. Setup Wildcard HUD buttons
     const btn5050 = document.getElementById('btn-use-5050');
@@ -809,14 +1402,14 @@ class QuienQuiereSerErudito {
     const btnTiempoExtra = document.getElementById('btn-use-tiempo-extra');
     
     btn5050.disabled = player.uses5050 <= 0;
-    btn5050.querySelector('#label-uses-5050').textContent = `Usos: ${player.uses5050}`;
+    btn5050.querySelector('#label-uses-5050').textContent = `${t.spinnerUses}: ${player.uses5050}`;
     
     btnLlamada.disabled = player.usesLlamada <= 0;
-    btnLlamada.querySelector('#label-uses-llamada').textContent = `Usos: ${player.usesLlamada}`;
+    btnLlamada.querySelector('#label-uses-llamada').textContent = `${t.spinnerUses}: ${player.usesLlamada}`;
     
     if (btnTiempoExtra) {
       btnTiempoExtra.disabled = player.usesTiempoExtra <= 0;
-      btnTiempoExtra.querySelector('#label-uses-tiempo-extra').textContent = `Usos: ${player.usesTiempoExtra !== undefined ? player.usesTiempoExtra : 1}`;
+      btnTiempoExtra.querySelector('#label-uses-tiempo-extra').textContent = `${t.spinnerUses}: ${player.usesTiempoExtra !== undefined ? player.usesTiempoExtra : 1}`;
     }
     
     session.wildcard5050UsedThisTurn = false;
@@ -923,10 +1516,11 @@ class QuienQuiereSerErudito {
     player.uses5050--;
     session.wildcard5050UsedThisTurn = true;
     
+    const t = this.translations[this.currentLang];
     // Update HUD
     const btn5050 = document.getElementById('btn-use-5050');
     btn5050.disabled = true;
-    btn5050.querySelector('#label-uses-5050').textContent = `Usos: ${player.uses5050}`;
+    btn5050.querySelector('#label-uses-5050').textContent = `${t.spinnerUses}: ${player.uses5050}`;
     
     // Eliminate exactly 2 incorrect answers
     const correctIdx = session.correctAnswerIndex;
@@ -957,10 +1551,11 @@ class QuienQuiereSerErudito {
     player.usesLlamada--;
     session.wildcardLlamadaUsedThisTurn = true;
     
+    const t = this.translations[this.currentLang];
     // Update HUD
     const btnLlamada = document.getElementById('btn-use-llamada');
     btnLlamada.disabled = true;
-    btnLlamada.querySelector('#label-uses-llamada').textContent = `Usos: ${player.usesLlamada}`;
+    btnLlamada.querySelector('#label-uses-llamada').textContent = `${t.spinnerUses}: ${player.usesLlamada}`;
     
     // Pause main game timer
     this.stopGameplayTimer();
@@ -978,11 +1573,12 @@ class QuienQuiereSerErudito {
     player.usesTiempoExtra--;
     session.wildcardTiempoExtraUsedThisTurn = true;
     
+    const t = this.translations[this.currentLang];
     // Update HUD
     const btnTiempoExtra = document.getElementById('btn-use-tiempo-extra');
     if (btnTiempoExtra) {
       btnTiempoExtra.disabled = true;
-      btnTiempoExtra.querySelector('#label-uses-tiempo-extra').textContent = `Usos: ${player.usesTiempoExtra}`;
+      btnTiempoExtra.querySelector('#label-uses-tiempo-extra').textContent = `${t.spinnerUses}: ${player.usesTiempoExtra}`;
     }
     
     // Add 30 seconds
@@ -1042,14 +1638,15 @@ class QuienQuiereSerErudito {
         this.pauseAudio('llamada');
         
         // Show modal "Fin de la llamada" with "Continuar jugando" button
+        const t = this.translations[this.currentLang];
         this.showConfirmModal(
-          'Fin de la llamada',
-          '<p style="font-size:1.15rem; text-align:center; line-height:1.5;">El tiempo del comodín de llamada ha finalizado.</p>',
+          t.endCallTitle,
+          t.endCallBody,
           () => {
             this.closeCallTimer();
           },
           false,
-          'Continuar jugando',
+          t.btnContinuePlayingWc,
           '',
           true
         );
@@ -1176,20 +1773,23 @@ class QuienQuiereSerErudito {
     const banner = document.getElementById('intermission-result-banner');
     const summary = document.getElementById('intermission-summary-text');
     const correctReveal = document.getElementById('intermission-correct-answer-reveal');
+    const t = this.translations[this.currentLang];
     
     if (isCorrect) {
       banner.className = 'result-banner success';
-      banner.textContent = '¡Respuesta Correcta!';
-      summary.innerHTML = `El erudito <strong>${this.escapeHtml(playerName)}</strong> respondió correctamente y gana <strong>${pointsGained}</strong> puntos.`;
+      banner.textContent = t.correctAnswerBanner;
+      summary.innerHTML = t.correctSummaryText
+        .replace('{name}', this.escapeHtml(playerName))
+        .replace('{points}', pointsGained);
     } else {
       banner.className = 'result-banner error';
-      banner.textContent = isTimeout ? '¡Se acabó el tiempo!' : '¡Respuesta Incorrecta!';
+      banner.textContent = isTimeout ? t.timeoutBanner : t.incorrectAnswerBanner;
       summary.innerHTML = isTimeout 
-        ? `El tiempo de <strong>${this.escapeHtml(playerName)}</strong> expiró. No suma puntos en esta ronda.`
-        : `El erudito <strong>${this.escapeHtml(playerName)}</strong> ha fallado. No suma puntos.`;
+        ? t.timeoutSummaryText.replace('{name}', this.escapeHtml(playerName))
+        : t.incorrectSummaryText.replace('{name}', this.escapeHtml(playerName));
     }
     
-    correctReveal.innerHTML = `La respuesta correcta era: <strong>${this.escapeHtml(correctText)}</strong>`;
+    correctReveal.innerHTML = t.correctRevealText.replace('{correct}', this.escapeHtml(correctText));
     
     // Render current leaderboard list
     const scoresContainer = document.getElementById('intermission-scores-list');
@@ -1210,7 +1810,7 @@ class QuienQuiereSerErudito {
       
       item.innerHTML = `
         <span class="score-rank">${idx + 1}º</span>
-        <span class="score-name">${this.escapeHtml(player.name)} ${isActive ? '<span style="color:var(--gold-primary);font-size:0.75rem;margin-left:5px;">(Turno activo)</span>' : ''}</span>
+        <span class="score-name">${this.escapeHtml(player.name)} ${isActive ? `<span style="color:var(--gold-primary);font-size:0.75rem;margin-left:5px;">${t.activeTurn}</span>` : ''}</span>
         <span class="score-value">${player.score} pts</span>
       `;
       scoresContainer.appendChild(item);
@@ -1219,9 +1819,9 @@ class QuienQuiereSerErudito {
     // Adjust Next button label if it's the last question
     const nextBtn = document.getElementById('btn-intermission-next');
     if (this.gameSession.currentQuestionIndex >= this.activeGame.questions.length - 1) {
-      nextBtn.textContent = 'Ver Resultados Finales';
+      nextBtn.textContent = t.viewFinalResults;
     } else {
-      nextBtn.textContent = 'Siguiente Pregunta';
+      nextBtn.textContent = t.nextQuestion;
     }
     
     this.switchView('view-scoreboard-intermission');

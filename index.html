@@ -13,6 +13,9 @@
 
     <!-- MENÚ PRINCIPAL -->
     <section id="view-menu" class="view glass-panel active">
+      <div class="lang-toggle-container">
+        <button id="btn-lang-toggle" class="btn btn-blue btn-lang" onclick="app.toggleLanguage()">🌐 ES</button>
+      </div>
       <div class="logo-container">
         <img src="Logo.png" alt="Logo ¿Quién quiere ser erudito?" class="main-logo" id="img-logo">
       </div>
@@ -32,18 +35,18 @@
       
       <div class="creator-container">
         <div class="form-group">
-          <label for="input-game-title">Título del Juego</label>
+          <label for="input-game-title" id="label-game-title">Título del Juego</label>
           <input type="text" id="input-game-title" class="form-control" placeholder="Ej. Historia Universal, Ciencias, Cultura General..." required>
         </div>
         
-        <h3 class="gold-text" style="font-size: 1.1rem; margin-top: 10px;">Preguntas y Respuestas</h3>
+        <h3 class="gold-text" id="heading-creator-questions" style="font-size: 1.1rem; margin-top: 10px;">Preguntas y Respuestas</h3>
         
         <div id="creator-questions-list" class="questions-list">
           <!-- Las tarjetas de preguntas se insertarán dinámicamente aquí -->
         </div>
 
         <div style="display: flex; justify-content: space-between; margin-top: 10px;">
-          <button class="btn btn-danger" onclick="app.showMenu()">Cancelar</button>
+          <button class="btn btn-danger" id="btn-creator-cancel" onclick="app.showMenu()">Cancelar</button>
           <button class="btn" id="btn-creator-next-step" onclick="app.creatorGoToWildcards()">Configurar Comodines &rarr;</button>
         </div>
       </div>
@@ -52,15 +55,15 @@
     <!-- CREADOR DE JUEGO (Paso 2: Comodines) -->
     <section id="view-creator-wildcards" class="view glass-panel">
       <div class="section-header">
-        <h2 class="gold-text">Configurar Comodines</h2>
-        <span style="color: var(--text-muted); font-size: 0.9rem;">Paso 2 de 2</span>
+        <h2 class="gold-text" id="wildcards-title">Configurar Comodines</h2>
+        <span id="wildcards-step" style="color: var(--text-muted); font-size: 0.9rem;">Paso 2 de 2</span>
       </div>
 
       <div class="wildcards-config">
-        <p style="margin-bottom: 10px; color: var(--text-muted); line-height: 1.5;">
+        <p id="wildcards-desc" style="margin-bottom: 10px; color: var(--text-muted); line-height: 1.5;">
           Define cuántas veces podrá usar cada comodín cada jugador durante la partida. La cantidad de usos será idéntica para todos los participantes.
         </p>
-        <p style="margin-bottom: 20px; color: var(--gold-light); line-height: 1.5; font-size: 0.85rem; border-left: 2px solid var(--gold-primary); padding-left: 10px;">
+        <p id="wildcards-score-note" style="margin-bottom: 20px; color: var(--gold-light); line-height: 1.5; font-size: 0.85rem; border-left: 2px solid var(--gold-primary); padding-left: 10px;">
           <strong>Nota de puntuación:</strong> Responder correctamente sin comodines otorga <strong>100 pts</strong>. Usar comodines reduce el puntaje máximo: Llamada (<strong>85 pts</strong>), 50/50 (<strong>75 pts</strong>), Tiempo Extra (<strong>60 pts</strong>). Si se usan múltiples comodines en el mismo turno, se otorgará el menor puntaje correspondiente.
         </p>
 
@@ -69,8 +72,8 @@
           <div class="wildcard-info-group" style="display: flex; align-items: center; gap: 15px;">
             <img src="50-50.png" alt="Icono 50/50" class="wildcard-config-icon">
             <div class="wildcard-info">
-              <span class="wildcard-name">Comodín 50/50</span>
-              <span class="wildcard-desc">Elimina dos opciones incorrectas de la pregunta actual, dejando la correcta y una incorrecta.</span>
+              <span class="wildcard-name" id="label-wc-5050-name">Comodín 50/50</span>
+              <span class="wildcard-desc" id="label-wc-5050-desc">Elimina dos opciones incorrectas de la pregunta actual, dejando la correcta y una incorrecta.</span>
             </div>
           </div>
           <div class="number-spinner">
@@ -85,8 +88,8 @@
           <div class="wildcard-info-group" style="display: flex; align-items: center; gap: 15px;">
             <img src="Llamada.png" alt="Icono Llamada" class="wildcard-config-icon">
             <div class="wildcard-info">
-              <span class="wildcard-name">Comodín de Llamada</span>
-              <span class="wildcard-desc">Inicia una cuenta regresiva de 1 minuto para poder preguntar al público o a un tercero.</span>
+              <span class="wildcard-name" id="label-wc-llamada-name">Comodín de Llamada</span>
+              <span class="wildcard-desc" id="label-wc-llamada-desc">Inicia una cuenta regresiva de 1 minuto para poder preguntar al público o a un tercero.</span>
             </div>
           </div>
           <div class="number-spinner">
@@ -101,8 +104,8 @@
           <div class="wildcard-info-group" style="display: flex; align-items: center; gap: 15px;">
             <img src="Tiempo extra.png" alt="Icono Tiempo Extra" class="wildcard-config-icon">
             <div class="wildcard-info">
-              <span class="wildcard-name">Comodín Tiempo Extra</span>
-              <span class="wildcard-desc">Suma 30 segundos al contador en curso de la pregunta actual.</span>
+              <span class="wildcard-name" id="label-wc-tiempo-extra-name">Comodín Tiempo Extra</span>
+              <span class="wildcard-desc" id="label-wc-tiempo-extra-desc">Suma 30 segundos al contador en curso de la pregunta actual.</span>
             </div>
           </div>
           <div class="number-spinner">
@@ -113,7 +116,7 @@
         </div>
 
         <div style="display: flex; justify-content: space-between; margin-top: 25px;">
-          <button class="btn btn-blue" onclick="app.creatorBackToQuestions()">&larr; Atrás</button>
+          <button class="btn btn-blue" id="btn-wildcard-back" onclick="app.creatorBackToQuestions()">&larr; Atrás</button>
           <button class="btn btn-success" id="btn-save-game" onclick="app.saveGame()">Guardar Juego</button>
         </div>
       </div>
@@ -122,34 +125,38 @@
     <!-- JUEGOS GUARDADOS -->
     <section id="view-saved-games" class="view glass-panel">
       <div class="section-header">
-        <h2 class="gold-text">Juegos Guardados</h2>
+        <h2 class="gold-text" id="saved-games-title">Juegos Guardados</h2>
         <span id="saved-games-count" style="color: var(--text-muted); font-size: 0.9rem;">0 juegos</span>
       </div>
+
+      <!-- Hidden file input for loading levels -->
+      <input type="file" id="input-load-level-file" accept=".json" style="display: none;" onchange="app.handleLoadLevel(event)">
 
       <div id="saved-games-list" class="games-grid">
         <!-- Tarjetas de juegos guardados se insertan aquí -->
       </div>
 
-      <div style="margin-top: 15px;">
-        <button class="btn" onclick="app.showMenu()">Regresar al Menú</button>
+      <div style="margin-top: 15px; display: flex; gap: 15px;">
+        <button class="btn" id="btn-saved-back" onclick="app.showMenu()">Regresar al Menú</button>
+        <button class="btn btn-blue" id="btn-load-level" onclick="document.getElementById('input-load-level-file').click()">Cargar niveles</button>
       </div>
     </section>
 
     <!-- CONFIGURAR PARTIDA (Antes de jugar) -->
     <section id="view-lobby-config" class="view glass-panel">
       <div class="section-header">
-        <h2 class="gold-text">Configurar Partida</h2>
+        <h2 class="gold-text" id="lobby-title">Configurar Partida</h2>
         <h3 id="lobby-game-title" style="font-size: 1.1rem; color: var(--blue-primary);">Juego</h3>
       </div>
 
       <div class="lobby-layout">
         <div class="form-group">
-          <label for="input-level-time">Tiempo de duración por pregunta (segundos)</label>
+          <label for="input-level-time" id="label-lobby-time">Tiempo de duración por pregunta (segundos)</label>
           <input type="number" id="input-level-time" class="form-control" min="5" max="300" value="30">
         </div>
 
         <div class="form-group">
-          <label for="input-players-count">Cantidad de Jugadores</label>
+          <label for="input-players-count" id="label-lobby-players">Cantidad de Jugadores</label>
           <div class="number-spinner" style="justify-content: flex-start;">
             <button class="btn-spinner" onclick="app.changeLobbyPlayers(-1)">&minus;</button>
             <span id="lobby-players-value" class="spinner-value">1</span>
@@ -158,7 +165,7 @@
         </div>
 
         <div class="players-setup-container">
-          <h4 class="gold-text" style="font-size: 0.95rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">
+          <h4 class="gold-text" id="label-lobby-player-names" style="font-size: 0.95rem; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">
             Nombres de los Jugadores
           </h4>
           <div id="lobby-players-names-list">
@@ -167,7 +174,7 @@
         </div>
 
         <div class="form-group switch-group" style="flex-direction: row; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-glass); padding: 12px 20px; border-radius: 8px; margin-top: 10px;">
-          <span style="font-weight: 700; color: var(--gold-light); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Tutorial de juego</span>
+          <span id="label-lobby-tutorial" style="font-weight: 700; color: var(--gold-light); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Tutorial de juego</span>
           <label class="switch">
             <input type="checkbox" id="input-lobby-tutorial" checked>
             <span class="slider round"></span>
@@ -175,7 +182,7 @@
         </div>
 
         <div style="display: flex; justify-content: space-between; margin-top: 15px;">
-          <button class="btn btn-danger" onclick="app.showSavedGames()">Cancelar</button>
+          <button class="btn btn-danger" id="btn-lobby-cancel" onclick="app.showSavedGames()">Cancelar</button>
           <button class="btn btn-success" id="btn-start-game" onclick="app.startGamePlay()">¡Comenzar!</button>
         </div>
       </div>
@@ -184,7 +191,7 @@
     <!-- TUTORIAL DE JUEGO -->
     <section id="view-tutorial" class="view glass-panel">
       <div class="section-header">
-        <h2 class="gold-text">Tutorial de Juego</h2>
+        <h2 class="gold-text" id="tutorial-title">Tutorial de Juego</h2>
         <span id="tutorial-step-indicator" style="color: var(--text-muted); font-size: 0.9rem;">Paso 1 de 4</span>
       </div>
 
@@ -210,7 +217,7 @@
     <!-- CUENTA REGRESIVA PARA EMPEZAR -->
     <section id="view-countdown" class="view glass-panel">
       <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 350px; text-align: center;">
-        <h2 class="gold-text" style="font-size: 1.8rem; margin-bottom: 30px; letter-spacing: 2px;">La partida comenzará en...</h2>
+        <h2 class="gold-text" id="countdown-title" style="font-size: 1.8rem; margin-bottom: 30px; letter-spacing: 2px;">La partida comenzará en...</h2>
         <div id="countdown-number-display" class="countdown-pulse-number">5</div>
       </div>
     </section>
@@ -307,7 +314,7 @@
           </p>
         </div>
 
-        <h3 class="gold-text" style="font-size: 1.2rem; margin-top: 10px; text-transform: uppercase;">
+        <h3 class="gold-text" id="intermission-leaderboard-heading" style="font-size: 1.2rem; margin-top: 10px; text-transform: uppercase;">
           Tabla de Puntuaciones
         </h3>
         
@@ -329,10 +336,10 @@
       
       <div class="podium-container">
         <div class="logo-container" style="margin-bottom: 10px;">
-          <h2 class="gold-text" style="font-size: 2.2rem; font-family: var(--font-title); text-align: center;">
+          <h2 class="gold-text" id="gameover-title" style="font-size: 2.2rem; font-family: var(--font-title); text-align: center;">
             Resultados Finales
           </h2>
-          <span style="color: var(--blue-primary); font-weight: 700; letter-spacing: 2px;">PODIO DE ERUDITOS</span>
+          <span id="gameover-subtitle" style="color: var(--blue-primary); font-weight: 700; letter-spacing: 2px;">PODIO DE ERUDITOS</span>
         </div>
 
         <!-- Podio Visual -->
@@ -365,7 +372,7 @@
           </div>
         </div>
 
-        <h3 class="gold-text" style="font-size: 1.2rem; margin-top: 15px; text-transform: uppercase;">
+        <h3 class="gold-text" id="gameover-standings-heading" style="font-size: 1.2rem; margin-top: 15px; text-transform: uppercase;">
           Tabla Completa de Posiciones
         </h3>
 
@@ -374,8 +381,8 @@
         </div>
 
         <div style="display: flex; gap: 15px; margin-top: 20px; width: 100%; max-width: 500px;">
-          <button class="btn btn-blue" style="flex: 1;" onclick="app.restartGame()">Jugar de Nuevo</button>
-          <button class="btn" style="flex: 1;" onclick="app.showMenu()">Menú Principal</button>
+          <button class="btn btn-blue" id="btn-gameover-restart" style="flex: 1;" onclick="app.restartGame()">Jugar de Nuevo</button>
+          <button class="btn" id="btn-gameover-menu" style="flex: 1;" onclick="app.showMenu()">Menú Principal</button>
         </div>
       </div>
     </section>
@@ -383,7 +390,7 @@
     <!-- PAPELERA DE RECICLAJE -->
     <section id="view-trash-bin" class="view glass-panel">
       <div class="section-header">
-        <h2 class="gold-text">Papelera de Reciclaje</h2>
+        <h2 class="gold-text" id="trash-title">Papelera de Reciclaje</h2>
         <button id="btn-empty-trash" class="btn btn-danger" onclick="app.confirmEmptyTrash()">Vaciar Papelera</button>
       </div>
 
@@ -392,7 +399,7 @@
       </div>
 
       <div style="margin-top: 15px;">
-        <button class="btn" onclick="app.showMenu()">Regresar al Menú</button>
+        <button class="btn" id="btn-trash-back" onclick="app.showMenu()">Regresar al Menú</button>
       </div>
     </section>
 
@@ -403,8 +410,8 @@
   <div id="overlay-call-wildcard" class="call-overlay">
     <div class="call-box">
       <img src="Llamada.png" alt="Comodín de Llamada" class="call-image-illustration">
-      <h3 class="call-title">Llamada en Progreso</h3>
-      <p class="call-subtitle">Pregunta al público o a un amigo</p>
+      <h3 class="call-title" id="call-overlay-title">Llamada en Progreso</h3>
+      <p class="call-subtitle" id="call-overlay-subtitle">Pregunta al público o a un amigo</p>
       
       <div class="call-circle-container">
         <svg class="call-svg">
@@ -418,7 +425,7 @@
         <button id="btn-call-pause" class="btn btn-blue btn-icon" onclick="app.toggleCallTimer()" title="Pausar/Reanudar">
           <span id="call-pause-icon">&#10074;&#10074;</span>
         </button>
-        <button class="btn btn-danger" onclick="app.closeCallTimer()">Terminar Llamada</button>
+        <button class="btn btn-danger" id="btn-call-end" onclick="app.closeCallTimer()">Terminar Llamada</button>
       </div>
     </div>
   </div>
