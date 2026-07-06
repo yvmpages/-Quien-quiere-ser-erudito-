@@ -1507,3 +1507,508 @@ input:checked + .slider:before {
   flex: 1 1 calc(50% - 8px);
   min-width: 80px;
 }
+
+/* --- RESPONSIVE LAYOUT CLASSES & MEDIA QUERIES --- */
+
+.form-group-indent {
+  margin-left: 15px;
+}
+
+.creator-buttons,
+.wildcard-buttons,
+.saved-games-buttons,
+.lobby-buttons,
+.gameover-buttons,
+.trash-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.creator-buttons,
+.wildcard-buttons,
+.lobby-buttons {
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.saved-games-buttons,
+.trash-buttons {
+  margin-top: 15px;
+}
+
+.gameover-buttons {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.gameover-buttons .btn {
+  flex: 1;
+}
+
+@media (max-width: 992px) {
+  #app-container {
+    width: 95%;
+    margin: 15px auto;
+  }
+
+  .glass-panel {
+    padding: 20px;
+  }
+
+  .main-logo {
+    width: 220px;
+    height: 220px;
+  }
+
+  .podium-layout {
+    height: 200px;
+    gap: 8px;
+  }
+
+  .podium-column-1st .podium-pedestal {
+    height: 130px;
+  }
+
+  .podium-column-2nd .podium-pedestal {
+    height: 95px;
+  }
+
+  .podium-column-3rd .podium-pedestal {
+    height: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .game-status-bar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  .hud-wildcards {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  #app-container {
+    width: 96%;
+    margin: 10px auto;
+  }
+
+  .glass-panel {
+    padding: 15px 12px;
+    border-radius: 12px;
+  }
+
+  /* Main Menu */
+  .lang-toggle-container {
+    top: 10px;
+    right: 10px;
+  }
+
+  .main-logo {
+    width: 150px;
+    height: 150px;
+    border-width: 3px;
+  }
+
+  .menu-options {
+    gap: 10px;
+  }
+
+  .menu-options .btn {
+    font-size: 0.95rem;
+    padding: 14px 20px;
+    letter-spacing: 1px;
+  }
+
+  /* Creator Engine */
+  .section-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .questions-list {
+    max-height: 45vh;
+    gap: 15px;
+  }
+
+  .question-card {
+    padding: 12px 10px;
+    border-radius: 10px;
+  }
+
+  .form-group-indent {
+    margin-left: 0;
+  }
+
+  .question-card-header {
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* Wildcards config page layout */
+  .wildcards-config {
+    gap: 12px;
+  }
+
+  .wildcard-config-row {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .wildcard-info-group {
+    flex-direction: column !important;
+    gap: 8px !important;
+    align-items: center;
+  }
+
+  .wildcard-config-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .wildcard-info {
+    align-items: center;
+  }
+
+  .wildcard-desc {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .number-spinner {
+    justify-content: center;
+    width: 100%;
+    margin-top: 5px;
+  }
+
+  .btn-spinner {
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+
+  .spinner-value {
+    font-size: 1.3rem;
+    min-width: 40px;
+  }
+
+  /* Saved Games & Trash */
+  .games-grid, .trash-grid {
+    gap: 15px;
+    max-height: 45vh;
+  }
+
+  .game-box, .trash-box {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .game-box-title {
+    font-size: 1.1rem;
+  }
+
+  .game-box-meta {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.8rem;
+  }
+
+  .game-box-actions, .trash-actions {
+    gap: 6px;
+  }
+
+  .game-box-actions .btn, .trash-actions .btn {
+    flex: 1 1 calc(50% - 6px);
+    font-size: 0.75rem;
+    padding: 10px 6px;
+  }
+
+  /* Buttons groups responsive */
+  .creator-buttons,
+  .wildcard-buttons,
+  .saved-games-buttons,
+  .lobby-buttons,
+  .gameover-buttons,
+  .trash-buttons {
+    flex-direction: column-reverse;
+    gap: 10px;
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  .creator-buttons .btn,
+  .wildcard-buttons .btn,
+  .saved-games-buttons .btn,
+  .lobby-buttons .btn,
+  .gameover-buttons .btn,
+  .trash-buttons .btn {
+    width: 100%;
+    flex: none;
+  }
+
+  /* Lobby Configure */
+  .players-setup-container {
+    padding: 12px;
+  }
+
+  .player-input-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .player-input-row .player-label {
+    min-width: auto;
+  }
+
+  /* Tutorial */
+  .tutorial-card {
+    min-height: auto;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .tutorial-image-container {
+    height: 160px;
+    margin-bottom: 10px;
+  }
+
+  .tutorial-text-container {
+    min-height: auto;
+    padding-top: 10px;
+  }
+
+  .tutorial-text-container p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .tutorial-navigation {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tutorial-navigation .btn {
+    font-size: 0.85rem;
+    padding: 10px 15px;
+  }
+
+  /* Gameplay HUD */
+  #view-gameplay {
+    padding-top: 60px;
+  }
+
+  .game-status-bar {
+    padding: 12px 10px;
+    border-radius: 10px;
+    gap: 12px;
+  }
+
+  .active-player-badge {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .active-player-name {
+    font-size: 1.1rem;
+    width: 100%;
+  }
+
+  .active-player-score {
+    font-size: 0.8rem;
+  }
+
+  .timer-box {
+    min-width: 80px;
+    gap: 4px;
+  }
+
+  .timer-value {
+    font-size: 1.5rem;
+  }
+
+  .hud-wildcards {
+    gap: 6px;
+    width: 100%;
+    justify-content: space-evenly;
+  }
+
+  .hud-wildcard-btn {
+    padding: 6px 8px;
+    font-size: 0.7rem;
+    flex: 1;
+    max-width: 95px;
+  }
+
+  .wildcard-hud-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 2px;
+  }
+
+  /* Game Question & Options */
+  .game-question-container {
+    padding: 20px 15px;
+    min-height: 90px;
+    border-radius: 10px;
+  }
+
+  .game-question-text {
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+
+  .answer-option {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    gap: 10px;
+  }
+
+  .answer-letter {
+    padding-right: 8px;
+  }
+
+  /* Call wildcard overlay (using scale to keep JavaScript clock calculations correct) */
+  .call-box {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .call-image-illustration {
+    width: 80px;
+    height: 80px;
+  }
+
+  .call-circle-container {
+    transform: scale(0.75);
+    margin: 5px auto !important;
+  }
+
+  .call-title {
+    font-size: 1.25rem;
+  }
+
+  /* Intermission View */
+  .score-board-panel {
+    gap: 15px;
+  }
+
+  .result-banner {
+    font-size: 1.15rem;
+    padding: 10px;
+  }
+
+  .scores-list {
+    gap: 8px;
+  }
+
+  .score-item {
+    padding: 10px 15px;
+    font-size: 0.85rem;
+  }
+
+  .score-value {
+    font-size: 0.95rem;
+  }
+
+  /* Game Over & Podium */
+  .podium-container {
+    gap: 15px;
+  }
+
+  #gameover-title {
+    font-size: 1.6rem !important;
+  }
+
+  #gameover-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .podium-layout {
+    height: 170px;
+    margin-top: 15px;
+    gap: 6px;
+  }
+
+  .podium-column .player-name-plate {
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+    max-width: 100%;
+  }
+
+  .podium-column-1st .player-name-plate {
+    font-size: 0.9rem;
+  }
+
+  .podium-column-1st .podium-pedestal {
+    height: 110px;
+  }
+
+  .podium-column-2nd .podium-pedestal {
+    height: 80px;
+  }
+
+  .podium-column-3rd .podium-pedestal {
+    height: 55px;
+  }
+
+  .podium-pedestal .rank-num {
+    font-size: 1.6rem;
+  }
+
+  .podium-pedestal .points-label {
+    font-size: 0.65rem;
+  }
+
+  /* Modals */
+  .modal-content {
+    padding: 20px 15px;
+    border-radius: 12px;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+  }
+
+  .modal-body {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+  }
+
+  .modal-buttons {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .modal-buttons .btn {
+    width: 100%;
+  }
+
+  .view-only-list {
+    max-height: 250px;
+    gap: 10px;
+    padding: 6px;
+  }
+}
+

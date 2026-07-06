@@ -80,6 +80,7 @@ class QuienQuiereSerErudito {
         labelLobbyPlayerNames: "Nombres de los Jugadores",
         playerLabel: "Jugador",
         labelLobbyTutorial: "Tutorial de juego",
+        labelLobbyRandom: "Preguntas aleatorias",
         btnLobbyCancel: "Cancelar",
         btnStartGame: "¡Comenzar!",
         tutorialTitle: "Tutorial de Juego",
@@ -195,6 +196,7 @@ class QuienQuiereSerErudito {
         labelLobbyPlayerNames: "Players' Names",
         playerLabel: "Player",
         labelLobbyTutorial: "Game Tutorial",
+        labelLobbyRandom: "Random questions",
         btnLobbyCancel: "Cancel",
         btnStartGame: "Start!",
         tutorialTitle: "Game Tutorial",
@@ -503,6 +505,8 @@ class QuienQuiereSerErudito {
     if (labelLobbyPlayerNames) labelLobbyPlayerNames.textContent = t.labelLobbyPlayerNames;
     const labelLobbyTutorial = document.getElementById('label-lobby-tutorial');
     if (labelLobbyTutorial) labelLobbyTutorial.textContent = t.labelLobbyTutorial;
+    const labelLobbyRandom = document.getElementById('label-lobby-random');
+    if (labelLobbyRandom) labelLobbyRandom.textContent = t.labelLobbyRandom;
     const btnLobbyCancel = document.getElementById('btn-lobby-cancel');
     if (btnLobbyCancel) btnLobbyCancel.textContent = t.btnLobbyCancel;
     const btnStartGame = document.getElementById('btn-start-game');
@@ -875,19 +879,19 @@ class QuienQuiereSerErudito {
         <label>${t.questionLabel}</label>
         <input type="text" class="form-control q-text" placeholder="${t.writeQuestionPlaceholder}" value="${this.escapeHtml(question)}" required>
       </div>
-      <div class="form-group" style="margin-left: 15px;">
+      <div class="form-group form-group-indent">
         <label style="color: var(--accent-success);">${t.correctAnswerLabel}</label>
         <input type="text" class="form-control q-correct" placeholder="${t.writeCorrectPlaceholder}" value="${this.escapeHtml(correct)}" required>
       </div>
-      <div class="form-group" style="margin-left: 15px;">
+      <div class="form-group form-group-indent">
         <label style="color: var(--text-muted);">${t.incorrectAnswerLabel1}</label>
         <input type="text" class="form-control q-inc-1" placeholder="${t.writeIncorrectPlaceholder1}" value="${this.escapeHtml(incorrects[0])}" required>
       </div>
-      <div class="form-group" style="margin-left: 15px;">
+      <div class="form-group form-group-indent">
         <label style="color: var(--text-muted);">${t.incorrectAnswerLabel2}</label>
         <input type="text" class="form-control q-inc-2" placeholder="${t.writeIncorrectPlaceholder2}" value="${this.escapeHtml(incorrects[1])}" required>
       </div>
-      <div class="form-group" style="margin-left: 15px;">
+      <div class="form-group form-group-indent">
         <label style="color: var(--text-muted);">${t.incorrectAnswerLabel3}</label>
         <input type="text" class="form-control q-inc-3" placeholder="${t.writeIncorrectPlaceholder3}" value="${this.escapeHtml(incorrects[2])}" required>
       </div>
@@ -1276,6 +1280,13 @@ class QuienQuiereSerErudito {
       return;
     }
     
+    // Check if random order is selected
+    const showRandom = document.getElementById('input-lobby-random').checked;
+    let sessionQuestions = [...this.activeGame.questions];
+    if (showRandom) {
+      sessionQuestions = this.shuffleArray(sessionQuestions);
+    }
+    
     // Initialize session
     this.gameSession = {
       players: players,
@@ -1289,7 +1300,9 @@ class QuienQuiereSerErudito {
       wildcard5050UsedThisTurn: false,
       wildcardLlamadaUsedThisTurn: false,
       wildcardTiempoExtraUsedThisTurn: false,
-      selectedAnswerIndex: null
+      selectedAnswerIndex: null,
+      questions: sessionQuestions,
+      randomQuestions: showRandom
     };
     
     // Check if tutorial is selected
@@ -1388,11 +1401,11 @@ class QuienQuiereSerErudito {
     const qIndex = session.currentQuestionIndex;
     const pIndex = session.currentPlayerIndex;
     const player = session.players[pIndex];
-    const q = this.activeGame.questions[qIndex];
+    const q = session.questions[qIndex];
     
     const t = this.translations[this.currentLang];
     // 1. Update text fields in HUD
-    document.getElementById('gameplay-question-num').textContent = t.questionIndicator.replace('{current}', qIndex + 1).replace('{total}', this.activeGame.questions.length);
+    document.getElementById('gameplay-question-num').textContent = t.questionIndicator.replace('{current}', qIndex + 1).replace('{total}', session.questions.length);
     document.getElementById('gameplay-player-name').textContent = player.name;
     document.getElementById('gameplay-player-score').textContent = `${t.pointsLabelWord}: ${player.score}`;
     
@@ -1718,7 +1731,7 @@ class QuienQuiereSerErudito {
     setTimeout(() => {
       const isCorrect = (selectedIdx === session.correctAnswerIndex);
       const player = session.players[session.currentPlayerIndex];
-      const q = this.activeGame.questions[session.currentQuestionIndex];
+      const q = session.questions[session.currentQuestionIndex];
       
       if (isCorrect) {
         buttons[selectedIdx].classList.add('correct');
@@ -1761,7 +1774,7 @@ class QuienQuiereSerErudito {
     this.playAudio('incorrecta', false, true);
     
     const player = session.players[session.currentPlayerIndex];
-    const q = this.activeGame.questions[session.currentQuestionIndex];
+    const q = session.questions[session.currentQuestionIndex];
     
     setTimeout(() => {
       this.showIntermission(false, player.name, 0, q.correct, true);
@@ -1818,7 +1831,7 @@ class QuienQuiereSerErudito {
     
     // Adjust Next button label if it's the last question
     const nextBtn = document.getElementById('btn-intermission-next');
-    if (this.gameSession.currentQuestionIndex >= this.activeGame.questions.length - 1) {
+    if (this.gameSession.currentQuestionIndex >= this.gameSession.questions.length - 1) {
       nextBtn.textContent = t.viewFinalResults;
     } else {
       nextBtn.textContent = t.nextQuestion;
@@ -1831,7 +1844,7 @@ class QuienQuiereSerErudito {
     const session = this.gameSession;
     
     // Check if game is over
-    if (session.currentQuestionIndex >= this.activeGame.questions.length - 1) {
+    if (session.currentQuestionIndex >= session.questions.length - 1) {
       this.showGameOver();
       return;
     }
@@ -1912,6 +1925,12 @@ class QuienQuiereSerErudito {
       usesTiempoExtra: this.activeGame.limitTiempoExtra !== undefined ? this.activeGame.limitTiempoExtra : 1
     }));
     
+    const showRandom = this.gameSession.randomQuestions;
+    let sessionQuestions = [...this.activeGame.questions];
+    if (showRandom) {
+      sessionQuestions = this.shuffleArray(sessionQuestions);
+    }
+    
     this.gameSession = {
       players: freshPlayers,
       timeLimit: this.gameSession.timeLimit,
@@ -1924,7 +1943,9 @@ class QuienQuiereSerErudito {
       wildcard5050UsedThisTurn: false,
       wildcardLlamadaUsedThisTurn: false,
       wildcardTiempoExtraUsedThisTurn: false,
-      selectedAnswerIndex: null
+      selectedAnswerIndex: null,
+      questions: sessionQuestions,
+      randomQuestions: showRandom
     };
     
     this.loadQuestionTurn();
